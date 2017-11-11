@@ -1,6 +1,6 @@
 # LOOS Wiki
 
-* Tutorials for Users (coming soon)
+* [Tutorials for Users](https://github.com/GrossfieldLab/loos/wiki/Tutorials-for-Users)
 * Tutorials for Developers (coming soon)
 * [Main documentation](http://grossfieldlab.github.io/loos/)
 * [Tool documentation](http://grossfieldlab.github.io/loos/tools.html)
