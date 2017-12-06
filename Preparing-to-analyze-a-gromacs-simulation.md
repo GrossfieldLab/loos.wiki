@@ -6,8 +6,8 @@ We will assume for the purposes of this tutorial that you are working with a pro
 * system.tpr : the tar file for your system
 * system.gro : the gro file you used for your system
 * traj1.xtc, traj2.xtc, ... : the individual trajectory files
-* merged.xtc : the merged trajectory file
-* downsampled.xtc : the downsampled trajectory file
+* merged.dcd : the merged trajectory file
+* downsampled.dcd : the downsampled trajectory file
 
 ## Making a PSF file
 
@@ -34,23 +34,23 @@ which would merge the 3 chunks (traj1, traj2, and traj3) to form merged.dcd.
 
 However, this is not very convenient to put into a script, because you'd have to keep adding to the list of source dcd files.  The obvious thing to do is to write something like
 
-**merge-traj system.psf merged.dcd traj\*.xtc**
+**merge-traj system_fake.psf merged.dcd traj\*.xtc**
 
 This would work fine for the first 9 trajectories, but for the 10th one, the shell would order them incorrectly (traj10.xtc would come before traj2.xtc).  There are a couple of solutions.  You could use a smarter combination of globs and wildcards on the command line to make the files appear in the right order, or you could use a better naming convention so that they always sort correctly (traj_000001.xtc, traj_000002.xtc).  Alternatively, **merge-traj** supports a couple of options to let you tell it how to sort the trajectories. For example, to sort using a regular expression, you would say
 
-**merge-traj --sort on --regex '(\d+)\.xtc$' system.psf merged.dcd traj\*.xtc**
+**merge-traj --sort on --regex '(\d+)\.xtc$' system_fake.psf merged.dcd traj\*.xtc**
 
 The regular expression tells **merge-traj** to treat all numbers right before the ".xtc" as indices for sorting.  
 When merge-traj starts running, it will tell you the order in which its operating on the trajectory files; check this to make sure your regular expression is doing what you intended.
 
 If you also wanted to write a downsampled version of the trajectory (for example, writing every 10th frame) in order to make analysis go quicker, you would add additional arguments:
 
-**merge-traj --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd system.psf merged.dcd traj\*.xtc**
+**merge-traj --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd system_fake.psf merged.dcd traj\*.xtc**
 
 If you wanted a downsample value other than 10, you'd also need "--downsample-rate X", where X was the interval at which you should write to the downsampled trajectory.  Note that it's crucial to keep the downsampled and full merged trajectories in sync by always writing both at the same time, because all bookkeeping is done relative to the fully merged trajectory.
 
 Finally, it can be convenient for both analysis and viewing to remove the center of mass motion of the protein.  This gives the final command line
 
-**merge-traj --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd --centering-selection 'segid == "PROT"' system.psf merged.dcd traj\*.xtc**
+**merge-traj --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd --centering-selection 'segid == "PROT"' system_fake.psf merged.dcd traj\*.xtc**
 
 If you were working with a membrane simulation, you might want to use one selection for centering in x & y (for instance, a bound protein) and another for the membrane normal (the lipids).  In addition, if it is possible that the selection you're using for centering could be split across the periodic boundary, you would also need the "--selection-is-split" option.  When running with NAMD, this should only happen if your selection consists of multiple molecules.
