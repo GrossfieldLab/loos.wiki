@@ -18,13 +18,13 @@ The **LOOS** tool **merge-traj** resolves this problem by doing an append operat
 
 The simplest version of the command to do this would be
 
-**merge-traj system.psf merged.dcd traj1.dcd traj2.dcd traj3.dcd**
+merge-traj system.psf merged.dcd traj1.dcd traj2.dcd traj3.dcd
 
 which would merge the 3 chunks (traj1, traj2, and traj3) to form merged.dcd.
 
 However, this is not very convenient to put into a script, because you'd have to keep adding to the list of source dcd files.  The obvious thing to do is to write something like
 
-**merge-traj system.psf merged.dcd traj*.dcd**
+**merge-traj system.psf merged.dcd traj\*.dcd**
 
 This would work fine for the first 9 trajectories, but for the 10th one, the shell would order them incorrectly (traj10.dcd would come before traj2.dcd).  There are a couple of solutions.  You could use a smarter combination of globs and wildcards on the command line to make the files appear in the right order, or you could use a better naming convention so that they always sort correctly (traj_000001.dcd, traj_000002.dcd).  Alternatively, **merge-traj** supports a couple of options to let you tell it how to sort the trajectories. For example, to sort using a regular expression, you would say
 
