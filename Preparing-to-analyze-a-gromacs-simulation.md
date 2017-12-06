@@ -64,3 +64,6 @@ If you were working with a membrane simulation, you might want to use one select
 Finally, GROMACS has a different convention for periodic boundary conditions than other simulation programs -- by default, it writes the trajectory with each atom re-imaged into the periodic box (NAMD does reimaging by molecule, as does AMBER).  Since most LOOS tools assume that molecules are not broken across the periodic boundary, it's convenient to fix this at merge time by adding the fix-imaging flag
 
 **merge-traj --fix-imaging 1 --skip-first-frame 1 --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd --centering-selection 'segid == "PROT"' system_fake.psf merged.dcd traj\*.xtc**
+
+
+As you can see, this is a bit of a mouthful -- we highly recommend putting into a script and invoking it as part of your daily maintenance (rsync new data to your work space, merge and clean, run standard analyses).
