@@ -45,4 +45,4 @@ Finally, it can be convenient for both analysis and viewing to remove the center
 
 If you were working with a membrane simulation, you might want to use one selection for centering in x & y (for instance, a bound protein) and another for the membrane normal (the lipids).  In addition, if it is possible that the selection you're using for centering could be split across the periodic boundary, you would also need the "--selection-is-split" option.  When running with NAMD, this should only happen if your selection consists of multiple molecules.
 
-
+As you can see, this is a bit of a mouthful -- we highly recommend putting into a script and invoking it as part of your daily maintenance (rsync new data to your work space, merge and clean, run standard analyses).
