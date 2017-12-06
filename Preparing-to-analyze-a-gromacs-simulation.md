@@ -59,7 +59,7 @@ It can be convenient for both analysis and viewing to remove the center of mass 
 
 **merge-traj --skip-first-frame 1 --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd --centering-selection 'segid == "PROT"' system_fake.psf merged.dcd traj\*.xtc**
 
-If you were working with a membrane simulation, you might want to use one selection for centering in x & y (for instance, a bound protein) and another for the membrane normal (the lipids).  In addition, if it is possible that the selection you're using for centering could be split across the periodic boundary, you would also need the "--selection-is-split" option.  
+If you were working with a membrane simulation, you might want to use one selection for centering in x & y (for instance, a bound protein) and another for the membrane normal (the lipids).  In addition, if it is possible that the selection you're using for centering could be split across the periodic boundary, you would also need the "--selection-is-split" option. This is most likely if your selection contains multiple molecules. 
 
 Finally, GROMACS has a different convention for periodic boundary conditions than other simulation programs -- by default, it writes the trajectory with each atom re-imaged into the periodic box (NAMD does reimaging by molecule, as does AMBER).  Since most LOOS tools assume that molecules are not broken across the periodic boundary, it's convenient to fix this at merge time by adding the fix-imaging flag
 
