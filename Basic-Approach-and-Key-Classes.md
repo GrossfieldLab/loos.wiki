@@ -20,11 +20,15 @@ The **Coord** class is our data structure for interacting with coordinates and v
 
 The Doxygen-generated documentation for **Coord* is [here](http://grossfieldlab.github.io/loos/classloos_1_1_coord.html); it lists the various methods and members of the class.  You have a choice when working with the components of a **GCoord**: you can treat them as components or as array indices.
 
-`GCoord foo;
-foo.x() = 7.0;
-cout << foo[0] << endl;  // will print 7.0
+` 
+    GCoord foo;
+    foo.x() = 7.0;
+    cout << foo[0] << endl;  // will print 7.0
+    foo.y(18.0);  // another way of assigning to y
+    foo[2] = 4.0;  // assign to z using the array notation
+    cout << foo << endl; // will print 7.0, 18.0, 4.0 in an xml-ish format`
 `
-
+Note: **PyLOOS** does not support the `foo.x() = 7.0` form of assignment, but the other two methods work fine.
 
 ## Representing atoms with **Atom** (**pAtom**)
 
