@@ -45,16 +45,23 @@ You can access the individual atoms within an `AtomicGroup` by treating it as a 
 
 `AtomicGroup` can also check for which properties are present in the system. For example, `group.hasBonds()` returns True if the system contains connectivity information.
 
-We support reading different file formats by subclassing `AtomicGroup` -- for example, the `PSF` class is a subclass of `AtomicGroup`. The most common way to create an `AtomicGroup` is via the factory function `createSystem` (see [this](http://grossfieldlab.github.io/loos/namespaceloos.html#acb266964bdaa10942329c7747adce633)).  This function will analyze the supplied filename, instantiate the correct type, then convert it to an `AtomicGroup`.  
-
-
+We support reading different file formats by subclassing `AtomicGroup` -- for example, the `PSF` class is a subclass of `AtomicGroup`. The most common way to create an `AtomicGroup` is via the factory function `createSystem` (see [this](http://grossfieldlab.github.io/loos/namespaceloos.html#acb266964bdaa10942329c7747adce633)).  This function will analyze the supplied filename, instantiate the correct type, then convert it to an `AtomicGroup`.  The result is that in actual **LOOS** you almost never use any of the subclasses, just the main `AtomicGroup` class.  This makes it easy to write code that is agnostic to the package used to run the simulation.  
 
 ## Reading trajectories with Trajectory
 
-# Implementing a simple tool
+`Trajectory`, as the name implies the is class that is used to extract coordinates from a molecular dynamics trajectories.  As with `AtomicGroup`, `Trajectory` supports all of the different file formats via subclassing.  However, the main trajectory object needs to retain subclass-specific functionality, so in an application you generally work with a pointer to a trajectory; we simplify the declaration by providing the typedef `pTraj`.  
+The method you'll use most often is `readFrame`, which reads the next snapshot from the trajectory, returning `False` when it hits the end of the trajectory.
 
-## Read the system file
+```c++
+    while (traj->readFrame()) {
+        // traj is a pTraj
+        // system is the AtomicGroup associated with
+        traj->updateGroupCoords(system);
 
-Different simulation packages use different file formats to specify the system: PSF for NAMD and CHARMM, parmtop for Amber, gro for GROMACS, plus PDB for almost anything else. We want **LOOS** code to be agnostic to these details whenever possible, so file format support is implemented by subclassing the workhorse class AtomicGroup. The way you get an AtomicGroup without knowing where it came from is by using the factory function createSystem
+        // Now do something useful
+        calculate_something(system);
+    }
+```
+`readFrame` can also take an integer argument to jump to a specific frame.
 
-AtomicGroup, as the name implies, contains a group of atoms, and also supports a large number of geometric operations on those atoms (more on this later).
+The rest of the documentation for `Trajectory` can be found [here](http://grossfieldlab.github.io/loos/classloos_1_1_trajectory.html).
