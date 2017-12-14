@@ -6,4 +6,10 @@ The purpose of this tutorial is to give you an idea how we intend LOOS to be use
 
 Most analyses of molecular dynamics data follow one of a couple of patterns.  You read in a file that defines the system contents, identify the set of atoms you're interested in, and loop over one or more trajectory file, calculating some geometric property using that set of atoms for each frame.  You either output a time series frame by frame or accumulate an average or histogram.  Occasionally an additional transformation (e.g. a correlation function) is computed.  
 
-The goal of LOOS is to make each of these steps as easy to implement as possible.  
+The goal of LOOS is to make each of these steps as easy to implement as possible.  We will walk through each of these steps, and describe the key classes and functions you'll use to perform them.  Most of this discussion will apply to both C++ and the python wrapper; when the two diverge, we'll explain both options.
+
+# Read the system file
+
+Different simulation packages use different file formats to specify the system: PSF for NAMD and CHARMM, parmtop for Amber, gro for GROMACS, plus PDB for almost anything else.  We want LOOS code to be agnostic to these details whenever possible, so file format support is implemented by subclassing the workhorse class **AtomicGroup**.  The way you get an **AtomicGroup** without knowing where it came from is by using the factory function **createSystem**
+
+**AtomicGroup**, as the name implies, contains a group of atoms, and also supports a large number of geometric operations on those atoms (more on this later).
