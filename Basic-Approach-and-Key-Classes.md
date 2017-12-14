@@ -16,6 +16,16 @@ Although LOOS has more than 100 classes, most of them work behind the scenes.  A
 
 ## Manipulating coordinates with **Coord** (**GCoord**)
 
+The **Coord** class is our data structure for interacting with coordinates and vectors.  The arithmetic operators are overloaded, so that one can add and subtract **Coord**s to get vector addition or multiply to get dot products.  **Coord** is implemented as a C++ template, meaning that the coordinate field could be one of several data types.  Using the most common case, when you want the coordinates be doubles, is simplified by a typedef we provide, **GCoord** (this means you can simply declare a **GCoord** as if it were a fundamental data type, and not worry about the template part of it).
+
+The Doxygen-generated documentation for **Coord* is [here](http://grossfieldlab.github.io/loos/classloos_1_1_coord.html); it lists the various methods and members of the class.  You have a choice when working with the components of a **GCoord**: you can treat them as components or as array indices.
+
+`GCoord foo;
+foo.x() = 7.0;
+cout << foo[0] << endl;  // will print 7.0
+`
+
+
 ## Representing atoms with **Atom** (**pAtom**)
 
 ## Reading and manipulating structures with **AtomicGroup**
