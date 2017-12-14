@@ -20,19 +20,33 @@ The **Coord** class is our data structure for interacting with coordinates and v
 
 The Doxygen-generated documentation for **Coord* is [here](http://grossfieldlab.github.io/loos/classloos_1_1_coord.html); it lists the various methods and members of the class.  You have a choice when working with the components of a **GCoord**: you can treat them as components or as array indices.
 
-` 
+```c++
     GCoord foo;
     foo.x() = 7.0;
     cout << foo[0] << endl;  // will print 7.0
     foo.y(18.0);  // another way of assigning to y
     foo[2] = 4.0;  // assign to z using the array notation
     cout << foo << endl; // will print 7.0, 18.0, 4.0 in an xml-ish format`
-`
+```
 Note: **PyLOOS** does not support the `foo.x() = 7.0` form of assignment, but the other two methods work fine.
 
 ## Representing atoms with **Atom** (**pAtom**)
 
+The next class you need is **Atom**, which as the name implies is used to represent an atom.  The full class documentation is found [here](http://grossfieldlab.github.io/loos/classloos_1_1_atom.html), but basically an **Atom** contains a **GCoord** plus some associated metadata (atom name, atom number, residue name, residue number, segment name, partial charge, mass, etc).  Not all file formats contain all of this information, so when it is absent a sane guess is supplied (e.g. charge = 0 if none is supplied).  **Atom** can also contain connectivity information in the form of a list of indices for atoms bound to it; this is mostly used for splitting a system into a set of molecules.
+
+When writing C++ code, you never work with actual **Atom** instances.  To make copying fast and lightweight, we instead use reference-counted shared pointers to **Atom** objects, implemented using the BOOST shared pointer class.  We hide this complexity behind the **pAtom** typedef -- you declare and use a **pAtom** as if it were a normal pointer to an **Atom**, but you don't have to worry about declaring or freeing memory for it (that gets taken care of behind the scenes).  
+
 ## Reading and manipulating structures with **AtomicGroup**
+
+**AtomicGroup** is the workhorse class within **LOOS**.  It contains a list of **pAtom**s, plus a bunch of additional information (e.g. box dimensions if the system is periodic).  **AtomicGroup** also contains a large number of methods for manipulating and computing properties of sets of atoms, listed in the [Doxygen documentation](http://grossfieldlab.github.io/loos/classloos_1_1_atomic_group.html).  If you're wondering if we provide a way to do something, that page is the place to go.  If you're thinking of implementing something new, that's probably the place to put it. 
+
+**AtomicGroup** supports set operations (e.g. `merge` or `intersect` to combine 2 **AtomicGroup** objects), geometric transformations (e.g. `translate` to move the atoms, `alignOnto` to perform superposition), and can compute a lot of properties (e.g. `principalAxes`, `centroid`, `centerOfMass`).  
+
+You can access the individual atoms within an **AtomicGroup** by treating it as a 0-based array, so `group[4]` would access the 5th atom of **AtomicGroup** `group`.  
+
+**AtomicGroup** can also check for which properties are present in the system.  For example, `group.hasBonds()` returns `True` if the system contains connectivity information.
+
+We support reading different file formats by subclassing **AtomicGroup** -- for example, the `PSF` class is a subclass of **AtomicGroup**.  The most common way to create an **AtomicGroup** is via the factory function [`createSystem()`](http://grossfieldlab.github.io/loos/namespaceloos.html#acb266964bdaa10942329c7747adce633)
 
 ## Reading trajectories with **Trajectory**
 
