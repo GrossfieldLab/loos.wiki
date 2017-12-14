@@ -8,6 +8,8 @@ Most analyses of molecular dynamics data follow one of a couple of patterns.  Yo
 
 The goal of LOOS is to make each of these steps as easy to implement as possible.  We will walk through each of these steps, and describe the key classes and functions you'll use to perform them.  Most of this discussion will apply to both C++ and the python wrapper; when the two diverge, we'll explain both options.
 
+If you want to see toy code examples, we supply skeleton LOOS programs for different types of analysis patterns in the distribution.  In **Packages/User**, you will see several simple programs that lay out how to perform a task.  For example, **simple_model_calc.cpp** gives a skeleton for reading in a structure and doing some sort of calculation on the atoms, although it doesn't actually do anything.  Some of the examples use our Options framework to manage the command line and take care of some stuff behind the scenes; we will cover the options framework in a separate document.  
+
 # Read the system file
 
 Different simulation packages use different file formats to specify the system: PSF for NAMD and CHARMM, parmtop for Amber, gro for GROMACS, plus PDB for almost anything else.  We want LOOS code to be agnostic to these details whenever possible, so file format support is implemented by subclassing the workhorse class **AtomicGroup**.  The way you get an **AtomicGroup** without knowing where it came from is by using the factory function **createSystem**
