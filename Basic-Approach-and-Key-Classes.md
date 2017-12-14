@@ -10,7 +10,22 @@ The goal of LOOS is to make each of these steps as easy to implement as possible
 
 If you want to see toy code examples, we supply skeleton LOOS programs for different types of analysis patterns in the distribution.  In **Packages/User**, you will see several simple programs that lay out how to perform a task.  For example, **simple_model_calc.cpp** gives a skeleton for reading in a structure and doing some sort of calculation on the atoms, although it doesn't actually do anything.  Some of the examples use our Options framework to manage the command line and take care of some stuff behind the scenes; we will cover the options framework in a separate document.  
 
-# Read the system file
+# 4 Key classes for developing with LOOS
+
+Although LOOS has more than 100 classes, most of them work behind the scenes.  As a developer, there are 4 classes you're likely to actually interact with on a regular basis.
+
+## Manipulating coordinates with **Coord** (**GCoord**)
+
+## Representing atoms with **Atom** (**pAtom**)
+
+## Reading and manipulating structures with **AtomicGroup**
+
+## Reading trajectories with **Trajectory**
+
+
+# Implementing a simple tool
+
+## Read the system file
 
 Different simulation packages use different file formats to specify the system: PSF for NAMD and CHARMM, parmtop for Amber, gro for GROMACS, plus PDB for almost anything else.  We want LOOS code to be agnostic to these details whenever possible, so file format support is implemented by subclassing the workhorse class **AtomicGroup**.  The way you get an **AtomicGroup** without knowing where it came from is by using the factory function **createSystem**
 
