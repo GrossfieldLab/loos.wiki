@@ -4,3 +4,7 @@
 * Analyzing membrane simulations
 * Suggested workflows
 
+Don't see something you need? Contact us or raise an issue.
+
+Have an idea for something new? Tell us, or write it and send it to us.  
+
