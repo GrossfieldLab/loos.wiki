@@ -5,13 +5,14 @@ We've put in a bit of support to improve code completion in VIM.  If you install
 
 * Atom
 These days, [atom](https://atom.io) is my preferred editor.  I've added a bunch of packages to make development easier for me, and some additional support files are present in the LOOS tree to help others.  
-  + autocomplete-clang
+  + autocomplete-clang (requires clang installed on your system)
   + autocomplete-python
   + build
   + build-scons
-You can also use
-  + linter
-  + linter-clang
-  + linter-flake8
 
-but I've found them to be a bit too "in your face" for me.
+You can also use linter (with linter-clang and linter-flake8) but I've found them to be a bit too "in your face" for me.  The build packages are useful for C++ development, because they let you compile and look for errors without leaving the editor (F9 on my keyboard).  If you have linter turned on, you can then click on errors to go to the offending code.  You may need to create `.clang_complete` in the top-level LOOS directory with the contents
+
+`
+-I.
+-I./src
+`
