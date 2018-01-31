@@ -9,7 +9,6 @@ These days, [atom](https://atom.io) is my preferred editor.  I've added a bunch 
   + autocomplete-python
   + build
   + build-scons
-
 You can also use
   + linter
   + linter-clang
