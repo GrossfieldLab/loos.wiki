@@ -16,3 +16,33 @@ You can also use linter (with linter-clang and linter-flake8) but I've found the
 -I.
 -I./src
 ```
+
+and `.atom-build.json` with the following contents (note, the `-j8` is optional, telling scons to run 8 processes at once).
+
+```
+{
+    "cmd": "scons",
+    "name": "all",
+    "args": [ "-j8"],
+    "warningMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*w
+arning:(?<message>.+)",
+    "errorMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*error:(?<message>.+)",
+    "targets": {
+          "core": {
+          "cmd": "scons",
+          "name": "core",
+          "args": [ "-j8", "core"],
+          "warningMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*warning:(?<message>.+)",
+          "errorMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*error:(?<message>.+)"
+},
+  "tools": {
+          "cmd": "scons",
+          "name": "tools",
+          "args": [ "-j8", "tools"],
+          "warningMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*warning:(?<message>.+)",
+          "errorMatch": "(?<file>[\\/0-9a-zA-Z\\._-]+):(?<line>\\d+):(?<col>\\d+).*error:(?<message>.+)"
+          }
+    }
+}
+
+```
