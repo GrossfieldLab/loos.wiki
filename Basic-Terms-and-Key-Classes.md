@@ -49,13 +49,13 @@ We support reading different file formats by subclassing `AtomicGroup` -- for ex
 
 ## Reading trajectories with Trajectory
 
-`Trajectory`, as the name implies the is class that is used to extract coordinates from a molecular dynamics trajectories.  As with `AtomicGroup`, `Trajectory` supports all of the different file formats via subclassing.  However, the main trajectory object needs to retain subclass-specific functionality, so in an application you generally work with a pointer to a trajectory; we simplify the declaration by providing the typedef `pTraj`.  
+`Trajectory`, as the name implies, is the class that is used to extract coordinates from a molecular dynamics trajectories.  As with `AtomicGroup`, `Trajectory` supports all of the different file formats via subclassing.  However, the main trajectory object needs to retain subclass-specific functionality, so in an application you generally work with a pointer to a trajectory; we simplify the declaration by providing the typedef `pTraj`.  
 The method you'll use most often is `readFrame`, which reads the next snapshot from the trajectory, returning `False` when it hits the end of the trajectory.
 
 ```c++
     while (traj->readFrame()) {
         // traj is a pTraj
-        // system is the AtomicGroup associated with
+        // system is the AtomicGroup associated with it
         traj->updateGroupCoords(system);
 
         // Now do something useful
