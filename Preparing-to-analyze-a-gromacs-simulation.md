@@ -11,7 +11,7 @@ We will assume for the purposes of this tutorial that you are working with a pro
 
 ## Making a PSF file
 
-Strictly speaking, this step isn't necessary, because **LOOS** can read GRO files without difficulty.  However, the PSF file format from CHARMM and NAMD has a bunch of additional information in it, most notably atomic charge, atomic mass, and bond information.  As a result, it's often convenient to use PSF files for analysis, because then this information can be used.  *Moreover, if you're running a coarse-grained simulation, using this PSF will let VMD draw the bonds correctly.
+Strictly speaking, this step isn't necessary, because **LOOS** can read GRO files without difficulty.  However, the PSF file format from CHARMM and NAMD has a bunch of additional information in it, most notably atomic charge, atomic mass, and connectivity information (where the bonds are).  As a result, it's often convenient to use PSF files for analysis, because then this information can be used.  *Moreover, if you're running a coarse-grained simulation, using this PSF will let VMD draw the bonds correctly.
 
 **LOOS** provides a tool to generate a "fake" PSF file (fake in the sense that you couldn't use it to run a simulation) from your gromacs run: 
 
