@@ -3,7 +3,7 @@
 We will assume for the purposes of this tutorial that you are working with a protein in water. 
 
 ## Key names we will use in this tutorial
-* system.tpr : the tar file for your system
+* system.tpr : the tpr file for your system
 * system.gro : the gro file you used for your system
 * traj1.xtc, traj2.xtc, ... : the individual trajectory files
 * merged.dcd : the merged trajectory file
