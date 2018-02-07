@@ -65,3 +65,42 @@ The method you'll use most often is `readFrame`, which reads the next snapshot f
 `readFrame` can also take an integer argument to jump to a specific frame.
 
 The rest of the documentation for `Trajectory` can be found [here](http://grossfieldlab.github.io/loos/classloos_1_1_trajectory.html).
+
+When using **PyLOOS**, you have a choice about how to handle trajectories.  You can use the `Trajectory` class directly, with code that looks just like the C++, or you can use the wrapper in `loos.pyloos`, which is considerably more pythonish. 
+
+For example, this is part of the example program found in Packages/PyLOOS/simple_traj_calc.py: 
+
+```python
+import loos
+import loos.pyloos
+import sys
+
+header = " ".join(sys.argv)
+print "#", header
+
+# parse the command line arguments -- in a more complex example,
+# you'd use the argparse module
+model_filename = sys.argv[1]
+trajectory_filename = sys.argv[2]
+selection_string = sys.argv[3]
+
+# Create the system 
+model = loos.createSystem(model_filename)
+
+# Select a subset of the system
+subset = loos.selectAtoms(model, selection_string)
+
+# Create the trajectory
+# You can automatically set skip and stride options here,
+# so that when you loop over traj using a standard iterator
+# those options are automatically applied
+traj = loos.pyloos.Trajectory(trajectory_filename, model)
+
+
+# Iterate over 
+for frame in traj:
+    # Example: compute the centroid of the selection
+    centroid = subset.centroid()
+```
+
+A `loos.pyloos.Trajectory` object can be used as if it were an iterator over a list of `AtomicGroup` objects, as in the example above.  Moreover, they allow you to set skip and stride variables when the object is created, so that you can for example look at every 10th frame without the code to do that cluttering up your program. There are also variants of this class that will pre-align structures for you, or let you treat multiple trajectories as if they were one.  See [the documentation](http://grossfieldlab.github.io/loos/namespaceloos_1_1pyloos_1_1trajectories.html) for details.
