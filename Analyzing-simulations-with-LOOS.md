@@ -1,4 +1,4 @@
-Other documents will cover issues specific to particular packages (e.g. NAMD, gromacs).  The purpose of this document is to give you an idea how LOOS expects you to think about your data, and to clarify our notation and terminology.  LOO
+Other documents will cover issues specific to particular packages (e.g. NAMD, gromacs).  The purpose of this document is to give you an idea how LOOS expects you to think about your data, and to clarify our notation and terminology.  
 
 To figure out what tools are available, go to the [main tool documentation](http://grossfieldlab.github.io/loos/tools.html). To learn more about how a particular tool works, run the command `toolname --fullhelp`; this will give you a discussion of the options, details about the algorithms, suggested workflows, and possible pitfalls, as well as references to the literature where appropriate.  To just get a list of available options, you can just run the tool with no command line options.
 
