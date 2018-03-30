@@ -3,6 +3,7 @@
 * [Preparing to analyze a GROMACS simulation](https://github.com/GrossfieldLab/loos/wiki/Preparing-to-analyze-a-gromacs-simulation)
 * Using LOOS with Amber
 * Analyzing membrane simulations
+* Analyzing RNA simulations
 * Suggested workflows
 
 Don't see something you need? Contact us or raise an issue.
