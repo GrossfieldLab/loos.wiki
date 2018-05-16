@@ -66,4 +66,4 @@ Finally, GROMACS has a different convention for periodic boundary conditions tha
 **merge-traj --fix-imaging 1 --skip-first-frame 1 --sort on --regex '(\d+)\.xtc$' --downsampled-dcd downsampled.dcd --centering-selection 'segid == "PROT"' system_fake.psf merged.dcd traj\*.xtc**
 
 
-As you can see, this is a bit of a mouthful -- we highly recommend putting into a script and invoking it as part of your daily maintenance (rsync new data to your work space, merge and clean, run standard analyses).
+As you can see, this is a bit of a mouthful -- we highly recommend putting it into a script and invoking it as part of your daily maintenance (rsync new data to your work space, merge and clean, run standard analyses).
