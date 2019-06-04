@@ -8,3 +8,4 @@
 * Tutorials
      + [Tutorials for Users](https://github.com/GrossfieldLab/loos/wiki/Tutorials-for-Users)
      + [Tutorials for Developers](https://github.com/GrossfieldLab/loos/wiki/Tutorials-for-Developers)
+     + [Slides on using and developing with LOOS](http://membrane.urmc.rochester.edu/sites/default/files/loos.pdf)
