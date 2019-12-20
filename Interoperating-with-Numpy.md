@@ -15,4 +15,10 @@ translation = numpy.array([1.0, 0.0, 0.0])
 vec += translation
 molecule.setCoords(vec)
 ```
-Note: this could more easily be accomplished using native loos: `molecule.translate(loos.GCoord(1., 0., 0.))`
+
+Of course, you would actually do this using native LOOS using 
+```
+molecule.translate(loos.GCoord(1., 0., 0.))
+```
+
+However, the intervening code could do something far more interesting (PCA, t-SNE, clustering, whatever).  The point is just that you can get to and from Numpy easily.
