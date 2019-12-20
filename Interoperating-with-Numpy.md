@@ -16,7 +16,7 @@ vec += translation
 molecule.setCoords(vec)
 ```
 
-Of course, you would actually do this using native LOOS using 
+Of course, you would actually do this using native LOOS: 
 ```
 molecule.translate(loos.GCoord(1., 0., 0.))
 ```
