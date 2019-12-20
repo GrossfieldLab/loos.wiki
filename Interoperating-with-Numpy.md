@@ -22,3 +22,5 @@ molecule.translate(loos.GCoord(1., 0., 0.))
 ```
 
 However, the intervening code could do something far more interesting (PCA, t-SNE, clustering, whatever).  The point is just that you can get to and from Numpy easily.
+
+When called from the C++ layer, getCoords() and setCoords() return pointers to arrays of floats, which are similarly useful for interoperating with external libraries.
