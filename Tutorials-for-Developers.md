@@ -1,5 +1,5 @@
 * [Basic Terms and Key Classes](https://github.com/GrossfieldLab/loos/wiki/Basic-Terms-and-Key-Classes)
-* Developing with pyLOOS
+* [Why you should use pyLOOS to write new tools](https://github.com/GrossfieldLab/loos/wiki/Why-you-should-write-tools-with-PyLOOS)
 * [Interoperating between LOOS and Numpy](https://github.com/GrossfieldLab/loos/wiki/Interoperating-with-Numpy)
 * Using the C++ commandline options framework
 * [Developing LOOS with common editors](https://github.com/GrossfieldLab/loos/wiki/Developing-with-common-editors)
