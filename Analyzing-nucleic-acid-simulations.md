@@ -1,4 +1,6 @@
-# On selecting atoms with a `'`, or other characters requiring escapes, in their metadata
+For the most part, working with nucleic acids in LOOS is the same as working with proteins.  However, there is one big exception....
+
+## On selecting atoms with a `'`, or other characters requiring escapes, in their metadata
 Nucleic acids (NAs) are special. For example, in the deep time when choices were made about the customary atom names our forebearers elected to use the ASCII character `'` to indicate 'prime,' which is the customary way the literature has referred to backbone atoms in nucleic acids. If you've used a shell ever, you might think that this is sort of annoying because that means you'll have a lot of escapism going on in your command-line inputs (CLIs) to LOOS programs handling NAs. You'd be quite wrong unless you know WAY too much about how shells handle strings; it's **very** annoying. There are a lot of things that you'd figure may work to pass a single quote (or other escaped character) through to the parsers that handle selection strings inside LOOS. Here are several that, as far as we know, actually do work:
 
 ## Use a config file
@@ -6,10 +8,10 @@ LOOS tools that take command line arguments are nearly all built from an input r
 
 To figure out if the tool you're trying to use has this feature just obtain its short help on the command line by typing its name and giving no arguments. If one of the options is `--config` then you can use configuration files with your program of interest. Simply provide the file name of the configuration you've created as an argument to the config flag and you are away. You can include `'`s and other troublesome characters directly in your sel-string lines.
 
-For what it's worth, this is what your loyal correspondent prefers best, since it's documenting, easy to look at (compared to the ugly formatting of expansive CLI) and easy to change (don't need to hold the arrow key down for about one whole day to find which position you'd like to edit in a mostly correct input line).
+For what it's worth, this is what your loyal correspondent prefers best, since it's self-documenting, easy to look at (compared to the ugly formatting of expansive CLI) and easy to change (don't need to hold the arrow key down for about one whole day to find which position you'd like to edit in a mostly correct input line). Plus, you can store the config file in git for even better records of what you did.
 
 ## Stuff for making bash behave itself
-If like most oO4Ppf us you use the Bourne Again SHell, you will find that you can't just throw a `\` in front of that single quote to make everything work. The following are CLI-based solutions to deal with this problem. Apparently tcsh handles strings differently and therefore doesn't cause this issue, but if you're using tcsh you've got other problems (Alan, care to comment?).
+If like most of us you use bash, you will find that you can't just throw a `\` in front of that single quote to make everything work. The following are CLI-based solutions to deal with this problem. Apparently tcsh handles strings differently and therefore doesn't cause this issue, but if you're using tcsh you've got other problems (Alan, care to comment?).
 
 ### Using a bash ANSI-C quote
 Put the selection string you're working with, for example `name == "O4\'"`, onto your command line with a $ in front of it like: 
