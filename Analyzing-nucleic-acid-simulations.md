@@ -1,0 +1,2 @@
+# On selecting atoms with a `'` in their metadata
+Nucleic acids are special. One example of this is in the deep time when choices were made about the customary atom names our fore bearers elected to use the ASCII character `'` to indicate 'prime,' which is the customary way the literature has referred to backbone atoms in nucleic acids. 
