@@ -4,7 +4,7 @@
 * Using LOOS with Amber
 * [Using LOOS with OpenMM](https://github.com/GrossfieldLab/loos/wiki/Analyzing-simulations-run-with-OpenMM)
 * [Analyzing membrane simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-membrane-simulations)
-* Analyzing RNA simulations
+* [Analyzing RNA simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-RNA-simulations)
 * Suggested workflows
 
 Don't see something you need? Contact us or raise an issue.
