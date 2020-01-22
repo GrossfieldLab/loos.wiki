@@ -11,7 +11,7 @@ To figure out if the tool you're trying to use has this feature just obtain its 
 For what it's worth, this is what your loyal correspondent prefers best, since it's self-documenting, easy to look at (compared to the ugly formatting of expansive CLI) and easy to change (don't need to hold the arrow key down for about one whole day to find which position you'd like to edit in a mostly correct input line). Plus, you can store the config file in git for even better records of what you did.
 
 ## Stuff for making bash behave itself
-If like most of us you use bash, you will find that you can't just throw a `\` in front of that single quote to make everything work. The following are CLI-based solutions to deal with this problem. Apparently tcsh handles strings differently and therefore doesn't cause this issue, but if you're using tcsh you've got other problems (Alan, care to comment?).
+If like most of us you use bash, you will find that you can't just throw a `\` in front of that single quote to make everything work. The following are CLI-based solutions to deal with this problem. Apparently tcsh handles strings differently and therefore doesn't cause this issue, but if you're using tcsh you've got other problems. Alan, care to comment? *No, I gave up tcsh because conda doesn't play nicely with it. -A*
 
 ### Using a bash ANSI-C quote
 Put the selection string you're working with, for example `name == "O4\'"`, onto your command line with a $ in front of it like: 
