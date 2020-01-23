@@ -5,6 +5,7 @@
 * [Using LOOS with OpenMM](https://github.com/GrossfieldLab/loos/wiki/Analyzing-simulations-run-with-OpenMM)
 * [Analyzing membrane simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-membrane-simulations)
 * [Analyzing nucleic acid simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-nucleic-acid-simulations)
+* [Analyzing simulations with sugars and carbohydrates](https://github.com/GrossfieldLab/loos/wiki/Analyzing-carbohydrate-simulations)
 * Suggested workflows
 
 Don't see something you need? Contact us or raise an issue.
