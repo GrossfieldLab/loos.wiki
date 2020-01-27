@@ -22,9 +22,11 @@ num-bins = 40
 There are some advantages to doing it this way. As mentioned above, you no longer have to worry about the selection strings going through the shell, and long selection strings are easier to read. Moreover, you could put the config file under version control, to better have a record of what you did.
 
 One the other hand, there are some downsides as well.  First, nearly all LOOS tools echo the command line into their output. For the example given, the first line of the output would look like 
+
 `# rdf 'full_system.psf' 'trial_2_al.dcd' 'name == "OH2"' 'name == "CA"' '0' '10' '40' - alan (Mon Jan 27 10:31:50 2020) {/home/alan/tmp} [3.1 200123]` 
 
 in the case where the command line was used, which makes it easy to know exactly the command that was used to generate the subsequent data.  If one uses the config file, that is what gets echoed into the output: 
+
 `# rdf '--config' 'rdf.config' - alan (Mon Jan 27 10:38:11 2020) {/home/alan/tmp} [3.1 200123]`
 
 which is less useful -- it puts the onus on the user to have a record of the state of `rdf.config` on that date.
