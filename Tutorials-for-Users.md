@@ -6,6 +6,7 @@
 * [Analyzing membrane simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-membrane-simulations)
 * [Analyzing nucleic acid simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-nucleic-acid-simulations)
 * [Analyzing simulations with sugars and carbohydrates](https://github.com/GrossfieldLab/loos/wiki/Analyzing-carbohydrate-simulations)
+* [Using config files instead of command line options](https://github.com/GrossfieldLab/loos/wiki/Using-config-files-instead-of-the-command-line)
 * Suggested workflows
 
 Don't see something you need? Contact us or raise an issue.
