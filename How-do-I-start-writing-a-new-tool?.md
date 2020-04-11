@@ -1,6 +1,6 @@
 The first question is whether you want or need to write the tool in C++ or whether you can just use the python layer. My recommendation is that unless you know you're going to need very high performance, it's usually better to write a python version -- it's much faster for prototyping, you can easily pull in great functionality from scipy and other libraries, and in the vast majority of cases the final computational performance is more than adequate.
 
-Instructions for getting started writing a C++ tool will be in a separate page.
+Instructions for getting started writing a C++ tool will be in a separate page, but many of these suggestions apply to both python and C++.
 
 Ok, so you've decided to write a tool in python, and you've got the dreaded empty text editor. What next? I have a few suggestions that might help:
 
