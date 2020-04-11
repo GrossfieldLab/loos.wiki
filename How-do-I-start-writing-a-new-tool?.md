@@ -1,0 +1,8 @@
+The first question is whether you want or need to write the tool in C++ or whether you can just use the python layer. My recommendation is that unless you know you're going to need very high performance, it's usually better to write a python version -- it's much faster for prototyping, you can easily pull in great functionality from scipy and other libraries, and in the vast majority of cases the final computational performance is more than adequate.
+
+Instructions for getting started writing a C++ tool will be in a separate page.
+
+Ok, so you've decided to write a tool in python, and you've got the dreaded empty text editor. What next? I have a few suggestions that might help:
+
+* Look in [Packages/PyLOOS](https://github.com/GrossfieldLab/loos/tree/master/Packages/PyLOOS) at some of the existing tools. In particular, look at the ones with names starting with `simple_*`; these are skeletons that lay out what a tool that does a particular class of task (e.g. performs a calculation on a trajectory) would look like. The other tools in that directory are functional and useful (at least I think so), and will give you an idea of how we intended LOOS to be used.
+* If you're trying to figure out what functionality exists in LOOS, the (online class documentation)[http://grossfieldlab.github.io/loos/classes.html] is a great place to start, in particular the entry for the `AtomicGroup` [class](http://grossfieldlab.github.io/loos/classloos_1_1_atomic_group.html)
