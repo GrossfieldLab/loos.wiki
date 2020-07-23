@@ -1,6 +1,7 @@
 * [Basic Terms and Key Classes](https://github.com/GrossfieldLab/loos/wiki/Basic-Terms-and-Key-Classes)
 * [Why you should use pyLOOS to write new tools](https://github.com/GrossfieldLab/loos/wiki/Why-you-should-write-tools-with-PyLOOS)
 * [How do I get started writing a new tool?](https://github.com/GrossfieldLab/loos/wiki/How-do-I-start-writing-a-new-tool%3F)
+* [How do I write a new C++ tool?](https://github.com/GrossfieldLab/loos/wiki/Writing-a-new-tool-in-C)
 * [Interoperating between LOOS and Numpy](https://github.com/GrossfieldLab/loos/wiki/Interoperating-with-Numpy)
 * Using the C++ commandline options framework
 * [Developing LOOS with common editors](https://github.com/GrossfieldLab/loos/wiki/Developing-with-common-editors)
