@@ -22,3 +22,4 @@ apps = 'model_calc traj_calc simple_model_calc simple_model_transform traj_trans
 ```
 
 Then, from the top-level loos directory, re-run `scons` and `mycoolanalysis` will be built.
+
