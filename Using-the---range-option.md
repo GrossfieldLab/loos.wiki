@@ -1,0 +1,1 @@
+When analyzing a trajectory, it's common to not want to use all of the frames. Nearly all LOOS tools provide the `--skip` and `--stride` options, to let you ignore the beginning of the trajectory and to step through frames with a step size greater than 1.  However, for finer control many 
