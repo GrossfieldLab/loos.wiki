@@ -7,6 +7,7 @@
 * [Analyzing nucleic acid simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-nucleic-acid-simulations)
 * [Analyzing simulations with sugars and carbohydrates](https://github.com/GrossfieldLab/loos/wiki/Analyzing-carbohydrate-simulations)
 * [Using config files instead of command line options](https://github.com/GrossfieldLab/loos/wiki/Using-config-files-instead-of-the-command-line)
+* [Using LOOS for principal component analysis](https://github.com/GrossfieldLab/loos/wiki/Using-LOOS-for-Principal-Component-Analysis)
 * [Using the --range option](https://github.com/GrossfieldLab/loos/wiki/Using-the---range-option)
 * [Error- unrecognized option : what does this mean?](https://github.com/GrossfieldLab/loos/wiki/Why-did-I-get-an-error-message-saying-%22Error--unrecognised-option%22-when-I-give-a-negative-number-on-the-command-line%3F)
 * Suggested workflows
