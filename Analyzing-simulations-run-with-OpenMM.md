@@ -6,7 +6,7 @@ OpenMM uses set up files from a bunch of different sources, so we can't give exa
 ```import parmed as pmd
 
 struct = pmd.openmm.load_topology(pmd.load_file('../openmm_outputs/equilibrated.pdb').topology,
-                                  ****pmd.load_file('../openmm_outputs/system.xml'))
+                                  pmd.load_file('../openmm_outputs/system.xml'))
 struct.save('system.psf', overwrite=True)
 ```
 
