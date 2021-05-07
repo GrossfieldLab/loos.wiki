@@ -70,7 +70,7 @@ When using **PyLOOS**, you have a choice about how to handle trajectories.  You 
 
 For example, this is part of the example program found in Packages/PyLOOS/simple_traj_calc.py: 
 
-```
+```python
 #!/usr/bin/env python3
 import loos
 import loos.pyloos
