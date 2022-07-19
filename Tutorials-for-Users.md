@@ -3,6 +3,7 @@
 * [Preparing to analyze a GROMACS simulation](https://github.com/GrossfieldLab/loos/wiki/Preparing-to-analyze-a-gromacs-simulation)
 * Using LOOS with Amber
 * [Using LOOS with OpenMM](https://github.com/GrossfieldLab/loos/wiki/Analyzing-simulations-run-with-OpenMM)
+* [Using LOOS with Tinker](https://github.com/GrossfieldLab/loos/wiki/Using-LOOS-with-Tinker)
 * [Analyzing membrane simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-membrane-simulations)
 * [Analyzing nucleic acid simulations](https://github.com/GrossfieldLab/loos/wiki/Analyzing-nucleic-acid-simulations)
 * [Analyzing simulations with sugars and carbohydrates](https://github.com/GrossfieldLab/loos/wiki/Analyzing-carbohydrate-simulations)
