@@ -11,3 +11,5 @@ Luckily, we've added a solution to this problem. Assuming you have a correct PDB
 ```
 add_bonds.py ref.pdb ref.xyz new.pdb
 ```
+
+The resulting PDB file (`new.pdb`), will have identical metadata to `ref.pdb`, but the bond information from ref.xyz. Please note that this program doesn't check to make sure the atom order is correct (we can't, because the CHARMM-GUI atom names often don't match the Tinker ones), just that the number of atoms matches.
