@@ -6,4 +6,8 @@ On the other hand, a PDB file has lots of metadata information. Sometimes, this 
 
 You have to be careful where you get the PDB file from, however. LOOS assumes that the trajectory file has the atoms in the same order as in the system file (we have to, since most trajectory file formats contains no metadata at all). However, Tinker's `xyzpdb` tool reorders the atoms as part of the conversion, which means that using the resulting PDB file will yield incorrect results. Alternatively, if you used CHARMM-GUI or something similar to make the pdb file, you should be fine.
 
-The ideal solution, however, would be to import the connectivity information from the XYZ file into the PDB file. We haven't implemented such a script yet, but it's on the TODO list.
+Luckily, we've added a solution to this problem. Assuming you have a correct PDB file (identical atoms in the correct order), the tool `add_bonds.py` can copy the bond information from the equivalent XYZ file into a new PDB file with something like:
+
+```
+add_bonds.py ref.pdb ref.xyz new.pdb
+```
