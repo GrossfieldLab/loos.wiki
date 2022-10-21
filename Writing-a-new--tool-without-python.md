@@ -34,5 +34,5 @@ set(LOOS_USER_TOOLS
 )
 ```
 
-Then, re-run your build using `cmake` (see instructions in the INSTALL file)
+Then, re-run your build using `cmake`. See instructions in the [INSTALL](https://github.com/GrossfieldLab/loos/blob/main/INSTALL.md) file.
 
