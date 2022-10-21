@@ -10,16 +10,29 @@ First, there are a number of example programs in that Package that will give you
 
 Each of these programs is a skeleton that sets up to do a particular task -- read command-line options, initialize the system, prepare to write output, etc -- but doesn't actually do anything useful. These programs could make good starting points for many analyses (there are analogous python scripts in `Packages/PyLOOS`. 
 
-Second, working in `Packages/User` makes it very easy to handle building and linking your tool. Suppose you've written `mycoolanalysis.cpp`; to make it part of the build simply requires editing `Packages/User/SConscript`. Specifically, you'd need to change the line that currently looks like 
+Second, working in `Packages/User` makes it very easy to handle building and linking your tool. Suppose you've written `mycoolanalysis.cpp`; to make it part of the build simply requires editing `Packages/User/CMakeLists.txt`. Specifically, you'd need to add a line to the `set` statement that defines the list of `LOOS` user tools,
 
 ```
-apps = 'model_calc traj_calc simple_model_calc simple_model_transform traj_transform '
+set(LOOS_USER_TOOLS
+    model_calc
+    simple_model_calc
+    simple_model_transform
+    traj_calc
+    traj_transform
+)
 ```
 to instead be
 
 ```
-apps = 'model_calc traj_calc simple_model_calc simple_model_transform traj_transform mycoolanalysis'
+set(LOOS_USER_TOOLS
+    model_calc
+    simple_model_calc
+    simple_model_transform
+    traj_calc
+    traj_transform
+    mycoolanalysis
+)
 ```
 
-Then, from the top-level loos directory, re-run `scons` and `mycoolanalysis` will be built.
+Then, re-run your build using `cmake` (see instructions in the INSTALL file)
 
